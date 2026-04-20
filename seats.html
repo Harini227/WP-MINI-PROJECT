@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Select Seats — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-bus-simple"></i> BusGo</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="login.html" class="nav-btn">Login</a></li>
+      <li><button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:6rem;">
+  <div class="container">
+    <a href="bus-details.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Details</a>
+    <h2 class="page-title">Select Your Seats</h2>
+    <div id="seatBusInfo" class="seat-bus-info glass"></div>
+
+    <div class="seat-layout-wrap">
+      <!-- SEAT MAP -->
+      <div class="seat-map-container glass">
+        <div class="seat-legend">
+          <span class="legend-item"><span class="seat-demo available"></span> Available</span>
+          <span class="legend-item"><span class="seat-demo booked"></span> Booked</span>
+          <span class="legend-item"><span class="seat-demo selected"></span> Selected</span>
+          <span class="legend-item"><span class="seat-demo ladies"></span> Ladies</span>
+        </div>
+        <div class="bus-front"><i class="fa-solid fa-steering-wheel"></i> Driver</div>
+        <div id="seatMap" class="seat-grid"></div>
+      </div>
+
+      <!-- BOOKING SUMMARY -->
+      <div class="seat-summary glass">
+        <h3>Booking Summary</h3>
+        <div id="summaryRoute" class="summary-route"></div>
+        <div class="summary-row"><span>Selected Seats:</span><span id="selectedSeatsDisplay">None</span></div>
+        <div class="summary-row"><span>Seat Count:</span><span id="seatCount">0</span></div>
+        <div class="summary-row"><span>Fare per Seat:</span><span id="farePerSeat">₹0</span></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total"><span>Total Fare:</span><span id="totalFare">₹0</span></div>
+        <button class="btn-primary full-width" onclick="proceedToPassenger()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="seat-note"><i class="fa-solid fa-info-circle"></i> Max 6 seats per booking</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2025 BusGo. All rights reserved.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Buses — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-bus-simple"></i> BusGo</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html" class="active">Search</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="login.html" class="nav-btn">Login</a></li>
+      <li><button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero mini-hero">
+  <div class="container">
+    <h1>Find Your Bus</h1>
+    <p>Search from thousands of routes across India</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="search-card glass search-page-card">
+      <h3><i class="fa-solid fa-magnifying-glass"></i> Search Buses</h3>
+      <div class="search-row search-row-vertical">
+        <div class="search-field">
+          <label><i class="fa-solid fa-location-dot"></i> From City</label>
+          <input type="text" id="searchFrom" placeholder="e.g. Chennai" list="cityList"/>
+        </div>
+        <button class="swap-btn" onclick="swapSearchCities()"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+        <div class="search-field">
+          <label><i class="fa-solid fa-flag-checkered"></i> To City</label>
+          <input type="text" id="searchTo" placeholder="e.g. Coimbatore" list="cityList"/>
+        </div>
+        <div class="search-field">
+          <label><i class="fa-regular fa-calendar"></i> Travel Date</label>
+          <input type="date" id="searchDate"/>
+        </div>
+        <div class="search-field">
+          <label><i class="fa-solid fa-users"></i> Passengers</label>
+          <select id="searchPassengers">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="doSearch()"><i class="fa-solid fa-search"></i> Search</button>
+      </div>
+      <datalist id="cityList">
+        <option value="Chennai"/><option value="Coimbatore"/><option value="Bangalore"/><option value="Mumbai"/>
+        <option value="Delhi"/><option value="Hyderabad"/><option value="Madurai"/><option value="Trichy"/>
+        <option value="Salem"/><option value="Pune"/><option value="Kochi"/><option value="Mysore"/>
+      </datalist>
+    </div>
+
+    <!-- POPULAR ROUTES -->
+    <div class="section-head" style="margin-top:3rem;">
+      <h2>Popular Routes</h2>
+      <p>Tap a route to auto-fill the search</p>
+    </div>
+    <div class="routes-grid" id="routesGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2025 BusGo. All rights reserved.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

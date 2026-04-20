@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-bus-simple"></i> BusGo</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search</a></li>
+      <li><a href="my-bookings.html" class="active">My Bookings</a></li>
+      <li><a href="login.html" class="nav-btn">Login</a></li>
+      <li><button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero mini-hero">
+  <div class="container">
+    <h1>My Bookings</h1>
+    <p>View and manage all your bus tickets</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="bookings-toolbar">
+      <div class="booking-filters">
+        <button class="filter-pill active" onclick="filterBookings('all', this)">All</button>
+        <button class="filter-pill" onclick="filterBookings('confirmed', this)">Confirmed</button>
+        <button class="filter-pill" onclick="filterBookings('cancelled', this)">Cancelled</button>
+      </div>
+      <button class="btn-outline" onclick="clearAllBookings()"><i class="fa-solid fa-trash"></i> Clear All</button>
+    </div>
+    <div id="bookingsList"></div>
+  </div>
+</section>
+
+<!-- CANCEL MODAL -->
+<div class="modal-overlay" id="cancelModal">
+  <div class="modal glass">
+    <h3><i class="fa-solid fa-triangle-exclamation"></i> Cancel Booking?</h3>
+    <p>Are you sure you want to cancel booking <strong id="cancelBookingId"></strong>? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal()">Keep Ticket</button>
+      <button class="btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2025 BusGo. All rights reserved.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

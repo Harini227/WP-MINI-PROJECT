@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-bus-simple"></i> BusGo</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="login.html" class="nav-btn">Login</a></li>
+      <li><button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:6rem;">
+  <div class="container">
+    <a href="passenger.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Passenger Details</a>
+    <h2 class="page-title">Secure Payment</h2>
+
+    <!-- PROGRESS STEPS -->
+    <div class="steps-bar">
+      <div class="step done"><span>1</span> Seats</div>
+      <div class="step-line done"></div>
+      <div class="step done"><span>2</span> Passengers</div>
+      <div class="step-line done"></div>
+      <div class="step active"><span>3</span> Payment</div>
+      <div class="step-line"></div>
+      <div class="step"><span>4</span> Confirm</div>
+    </div>
+
+    <div class="payment-layout">
+
+      <!-- ═══════ LEFT: PAYMENT METHODS ═══════ -->
+      <div class="pay-card glass">
+
+        <!-- PAYMENT METHOD TABS -->
+        <div class="pay-tabs-wrap">
+          <button class="pay-tab active" id="tab-btn-card"    onclick="switchPayTab('card',    this)"><i class="fa-solid fa-credit-card"></i><span>Card</span></button>
+          <button class="pay-tab"        id="tab-btn-upi"     onclick="switchPayTab('upi',     this)"><i class="fa-solid fa-mobile-screen"></i><span>UPI</span></button>
+          <button class="pay-tab"        id="tab-btn-netbank" onclick="switchPayTab('netbank', this)"><i class="fa-solid fa-building-columns"></i><span>Net Banking</span></button>
+          <button class="pay-tab"        id="tab-btn-wallet"  onclick="switchPayTab('wallet',  this)"><i class="fa-solid fa-wallet"></i><span>Wallet</span></button>
+        </div>
+
+        <!-- ───── CARD PANEL ───── -->
+        <div id="tab-card" class="pay-panel active">
+
+          <!-- Animated Credit Card -->
+          <div class="credit-card-visual" id="cardVisual">
+            <div class="ccv-top">
+              <div class="ccv-brand"><i class="fa-solid fa-bus-simple"></i> BusGo Pay</div>
+              <div class="ccv-chip"><i class="fa-solid fa-microchip"></i></div>
+            </div>
+            <div class="ccv-number" id="cardNumDisplay">•••• &nbsp;•••• &nbsp;•••• &nbsp;••••</div>
+            <div class="ccv-bottom">
+              <div>
+                <div class="ccv-label">CARD HOLDER</div>
+                <div class="ccv-val" id="cardNameDisplay">YOUR NAME</div>
+              </div>
+              <div>
+                <div class="ccv-label">EXPIRES</div>
+                <div class="ccv-val" id="cardExpDisplay">MM/YY</div>
+              </div>
+              <div class="ccv-network">
+                <i class="fa-brands fa-cc-visa ccv-visa"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Form -->
+          <div class="form-group">
+            <label>Card Number</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-credit-card"></i>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456"
+                     maxlength="19" autocomplete="cc-number"
+                     oninput="formatCard(this); liveValidateCard()"/>
+            </div>
+            <span class="error-msg" id="cardNumberErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Card Holder Name</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="cardName" placeholder="Name as on card"
+                     autocomplete="cc-name"
+                     oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'YOUR NAME'; liveValidateCardName()"/>
+            </div>
+            <span class="error-msg" id="cardNameErr"></span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5"
+                     autocomplete="cc-exp"
+                     oninput="formatExpiry(this); liveValidateExpiry()"/>
+              <span class="error-msg" id="cardExpiryErr"></span>
+            </div>
+            <div class="form-group">
+              <label>CVV <i class="fa-solid fa-circle-question" title="3-digit code on back of card" style="color:var(--text-sub);font-size:0.8rem;cursor:help;"></i></label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="cardCVV" placeholder="•••" maxlength="3"
+                       autocomplete="cc-csc"
+                       oninput="liveValidateCVV()"/>
+                <button type="button" class="toggle-pw" onclick="togglePw('cardCVV',this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <span class="error-msg" id="cardCVVErr"></span>
+            </div>
+          </div>
+          <label class="checkbox-label" style="margin-top:.5rem;">
+            <input type="checkbox" id="saveCard"/> Save card for future bookings
+          </label>
+        </div>
+
+        <!-- ───── UPI PANEL ───── -->
+        <div id="tab-upi" class="pay-panel">
+          <p class="pay-panel-hint">Choose a UPI app or enter your UPI ID</p>
+          <div class="upi-grid">
+            <label class="upi-tile">
+              <input type="radio" name="upi" value="gpay"/>
+              <div class="upi-tile-inner">
+                <img src="https://img.icons8.com/color/64/google-pay-india.png" alt="GPay"/>
+                <span>Google Pay</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="upi" value="phonepe"/>
+              <div class="upi-tile-inner">
+                <img src="https://img.icons8.com/color/64/phonepe.png" alt="PhonePe"/>
+                <span>PhonePe</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="upi" value="paytm"/>
+              <div class="upi-tile-inner">
+                <img src="https://img.icons8.com/color/64/paytm.png" alt="Paytm"/>
+                <span>Paytm</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="upi" value="bhim"/>
+              <div class="upi-tile-inner">
+                <span class="upi-emoji">🏦</span>
+                <span>BHIM</span>
+              </div>
+            </label>
+          </div>
+          <span class="error-msg" id="upiSelectionErr"></span>
+
+          <div class="upi-divider"><span>— OR ENTER UPI ID —</span></div>
+          <div class="form-group">
+            <div class="input-icon">
+              <i class="fa-solid fa-at"></i>
+              <input type="text" id="upiId" placeholder="yourname@okaxis"
+                     oninput="liveValidateUpi()"/>
+            </div>
+            <span class="error-msg" id="upiIdErr"></span>
+          </div>
+        </div>
+
+        <!-- ───── NET BANKING PANEL ───── -->
+        <div id="tab-netbank" class="pay-panel">
+          <p class="pay-panel-hint">Select your bank to continue</p>
+          <div class="bank-grid-pro">
+            <label class="bank-tile"><input type="radio" name="bank" value="sbi"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>SBI</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="hdfc"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>HDFC</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="icici"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>ICICI</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="axis"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>Axis</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="kotak"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>Kotak</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="pnb"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>PNB</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="bob"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>Bank of Baroda</span></div>
+            </label>
+            <label class="bank-tile"><input type="radio" name="bank" value="other"/>
+              <div class="bank-tile-inner"><span class="bank-icon">🏦</span><span>Other</span></div>
+            </label>
+          </div>
+          <span class="error-msg" id="bankErr"></span>
+        </div>
+
+        <!-- ───── WALLET PANEL ───── -->
+        <div id="tab-wallet" class="pay-panel">
+          <p class="pay-panel-hint">Select your wallet</p>
+          <div class="upi-grid">
+            <label class="upi-tile">
+              <input type="radio" name="wallet" value="paytm"/>
+              <div class="upi-tile-inner">
+                <img src="https://img.icons8.com/color/64/paytm.png" alt="Paytm"/>
+                <span>Paytm Wallet</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="wallet" value="amazon"/>
+              <div class="upi-tile-inner">
+                <img src="https://img.icons8.com/color/64/amazon.png" alt="Amazon"/>
+                <span>Amazon Pay</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="wallet" value="mobikwik"/>
+              <div class="upi-tile-inner">
+                <span class="upi-emoji">📱</span>
+                <span>MobiKwik</span>
+              </div>
+            </label>
+            <label class="upi-tile">
+              <input type="radio" name="wallet" value="freecharge"/>
+              <div class="upi-tile-inner">
+                <span class="upi-emoji">⚡</span>
+                <span>Freecharge</span>
+              </div>
+            </label>
+          </div>
+          <span class="error-msg" id="walletErr"></span>
+        </div>
+
+        <!-- SECURE BADGE + PAY BUTTON -->
+        <div class="pay-footer">
+          <div class="secure-row">
+            <span class="secure-badge"><i class="fa-solid fa-lock"></i> 256-bit SSL Encrypted</span>
+            <span class="secure-badge"><i class="fa-solid fa-shield-halved"></i> 100% Secure</span>
+            <span class="secure-badge"><i class="fa-solid fa-rotate-left"></i> Money-back Guarantee</span>
+          </div>
+          <button class="btn-pay full-width" id="payBtn" onclick="processPayment()">
+            <i class="fa-solid fa-lock"></i> Pay <span id="payBtnAmount">₹0</span> Securely
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══════ RIGHT: ORDER SUMMARY ═══════ -->
+      <div class="pay-summary-wrap">
+        <div class="order-summary glass">
+          <div class="os-header">
+            <h3><i class="fa-solid fa-receipt"></i> Order Summary</h3>
+          </div>
+          <div id="paymentSummaryContent"></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span>Total Amount</span>
+            <span id="payTotal">₹0</span>
+          </div>
+        </div>
+
+        <!-- TRUST CARD -->
+        <div class="trust-card glass">
+          <h4><i class="fa-solid fa-shield-halved"></i> Safe & Secure</h4>
+          <ul class="trust-list">
+            <li><i class="fa-solid fa-check-circle"></i> Bank-grade encryption</li>
+            <li><i class="fa-solid fa-check-circle"></i> No card data stored</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instant e-ticket on payment</li>
+            <li><i class="fa-solid fa-check-circle"></i> 24×7 customer support</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /.payment-layout -->
+  </div>
+</section>
+
+<!-- PROCESSING OVERLAY -->
+<div class="processing-overlay" id="processingOverlay">
+  <div class="processing-card glass">
+    <div class="proc-anim">
+      <div class="proc-ring"></div>
+      <i class="fa-solid fa-lock proc-icon"></i>
+    </div>
+    <h3>Processing Payment…</h3>
+    <p>Please do not close or refresh this page.</p>
+    <div class="proc-steps">
+      <span class="proc-step active" id="pStep1"><i class="fa-solid fa-circle-check"></i> Verifying details</span>
+      <span class="proc-step" id="pStep2"><i class="fa-solid fa-circle-notch fa-spin"></i> Authenticating</span>
+      <span class="proc-step" id="pStep3"><i class="fa-solid fa-circle-notch fa-spin"></i> Confirming booking</span>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2025 BusGo. All rights reserved.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

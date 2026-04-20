@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Buses — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-bus-simple"></i> BusGo</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html" class="active">Search</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="login.html" class="nav-btn">Login</a></li>
+      <li><button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero mini-hero">
+  <div class="container">
+    <h1 id="listingTitle">Available Buses</h1>
+    <p id="listingSubtitle">Select a bus to continue</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container listing-layout">
+    <!-- FILTERS -->
+    <aside class="filters glass">
+      <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+      <div class="filter-group">
+        <label class="filter-label">Bus Type</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-type" value="AC Sleeper" onchange="applyFilters()"/> AC Sleeper</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-type" value="AC Seater" onchange="applyFilters()"/> AC Seater</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-type" value="Non-AC Sleeper" onchange="applyFilters()"/> Non-AC Sleeper</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-type" value="Volvo" onchange="applyFilters()"/> Volvo</label>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Departure Time</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-time" value="morning" onchange="applyFilters()"/> Morning (6AM–12PM)</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-time" value="afternoon" onchange="applyFilters()"/> Afternoon (12PM–6PM)</label>
+        <label class="checkbox-label"><input type="checkbox" class="filter-time" value="night" onchange="applyFilters()"/> Night (6PM–12AM)</label>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Max Price: ₹<span id="priceVal">2000</span></label>
+        <input type="range" min="200" max="2000" value="2000" id="priceFilter" oninput="document.getElementById('priceVal').textContent=this.value; applyFilters()"/>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Min Rating</label>
+        <select id="ratingFilter" onchange="applyFilters()">
+          <option value="0">All Ratings</option>
+          <option value="3">3★ & above</option>
+          <option value="4">4★ & above</option>
+          <option value="4.5">4.5★ & above</option>
+        </select>
+      </div>
+      <button class="btn-outline full-width" onclick="clearFilters()">Clear Filters</button>
+    </aside>
+
+    <!-- BUS LIST -->
+    <div class="bus-list" id="busList">
+      <div class="loading-row"><i class="fa-solid fa-spinner fa-spin"></i> Loading buses...</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2025 BusGo. All rights reserved.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
